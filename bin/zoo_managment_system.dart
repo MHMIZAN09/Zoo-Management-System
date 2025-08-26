@@ -1,88 +1,28 @@
-// Abstract class Animal
-abstract class Animal {
-  String _name;
+import 'animal.dart';
+import 'lion.dart';
+import 'elephant.dart';
+import 'parrot.dart';
 
-  // Constructor
-  Animal(this._name);
+void main() {
+  // create list
+  List<Animal> zoo = [];
 
-  // Abstract method
-  void makeSound();
+  // add animal
 
-  // Concrete method
-  String getName() => _name;
-}
+  zoo.add(Lion("Simba", 1.5));
+  zoo.add(Elephant("Dumbo", 2.5));
+  zoo.add(Parrot("Polly", 2));
 
-// Lion class
-class Lion extends Animal {
-  double _maneSize;
+  for (var animal in zoo) {
+    print("Animal: ${animal.getName()}");
 
-  // Constructor
-  Lion(super.name, this._maneSize);
-
-  // Getter
-  double get maneSize => _maneSize;
-
-  // Setter with validation
-  set maneSize(double size) {
-    if (size > 0) {
-      _maneSize = size;
-    } else {
-      throw Exception("Mane size must be positive.");
+    if (animal is Lion) {
+      print("Mane Size: ${animal.maneSize} ");
+    } else if (animal is Elephant) {
+      print("Trunk Length: ${animal.trunkLength}");
+    } else if (animal is Parrot) {
+      print("Vocabulary Size: ${animal.vocabularySize} meters");
     }
-  }
-
-  @override
-  void makeSound() {
-    print("Roar");
+    animal.makeSound();
   }
 }
-
-// Elephant class
-class Elephant extends Animal {
-  double _trunkLength;
-
-  Elephant(super.name, this._trunkLength);
-
-  // Getter
-  double get trunkLength => _trunkLength;
-
-  // Setter with validation
-  set trunkLength(double length) {
-    if (length > 0) {
-      _trunkLength = length;
-    } else {
-      throw Exception("Trunk length must be positive.");
-    }
-  }
-
-  @override
-  void makeSound() {
-    print("Trumpet");
-  }
-}
-
-// Parrot class
-class Parrot extends Animal {
-  int _vocabularySize;
-
-  Parrot(super.name, this._vocabularySize);
-
-  // Getter
-  int get vocabularySize => _vocabularySize;
-
-  // Setter with validation
-  set vocabularySize(int size) {
-    if (size >= 0) {
-      _vocabularySize = size;
-    } else {
-      throw Exception("Vocabulary size cannot be negative.");
-    }
-  }
-
-  @override
-  void makeSound() {
-    print("Squawk");
-  }
-}
-
-void main() {}
